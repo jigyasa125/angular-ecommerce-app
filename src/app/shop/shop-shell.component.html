@@ -1,0 +1,28 @@
+<section class="domain-shell">
+  <header class="domain-shell__header">
+    <div>
+      <p class="domain-label">Shop</p>
+      <h1>Customer storefront</h1>
+      <p class="domain-summary">
+        Shared catalogue contains {{ productService.products().length }} items and the cart/order layer will reuse the same store.
+      </p>
+    </div>
+
+    <nav class="domain-nav">
+      <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="products" routerLinkActive="active">Products</a>
+      <a routerLink="orders" routerLinkActive="active">Orders</a>
+    </nav>
+  </header>
+
+  <div class="domain-shell__content">
+    @defer {
+      <router-outlet />
+    } @placeholder {
+      <section class="placeholder-page">
+        <h2>Loading storefront</h2>
+        <p>The shop module is being deferred until the route is active.</p>
+      </section>
+    }
+  </div>
+</section>

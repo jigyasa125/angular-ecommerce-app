@@ -1,0 +1,16 @@
+<article class="card">
+  <img [src]="product.image" [alt]="product.title" />
+  <div class="content">
+    <p class="eyebrow">{{ product.category }}</p>
+    <h3>{{ product.title }}</h3>
+    <p class="description">{{ product.description }}</p>
+    <div class="meta">
+      <span>${{ product.price }}</span>
+      <span class="stock" [class.empty]="product.stock === 0">{{ product.stock }} left</span>
+    </div>
+    <div class="actions">
+      <a [routerLink]="['/shop/products', product.id]">View</a>
+      <button type="button" (click)="addToCart.emit(product)" [disabled]="product.stock === 0">Add</button>
+    </div>
+  </div>
+</article>

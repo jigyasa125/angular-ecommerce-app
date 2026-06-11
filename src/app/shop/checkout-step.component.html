@@ -1,0 +1,52 @@
+<section class="checkout-page placeholder-page">
+  @if (step() === 1) {
+    <h2>Step 1 · Cart review</h2>
+    @if (cartService.items().length) {
+      <div class="summary-list">
+        @for (item of cartService.items(); track item.productId) {
+          <article class="summary-card">
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.quantity }} × ${{ item.price }}</span>
+          </article>
+        }
+      </div>
+
+      <div class="totals">
+        <p>Subtotal: ${{ cartService.subtotal() }}</p>
+        <p>Tax: ${{ (cartService.subtotal() | moneyTotal : 0.08).tax.toFixed(2) }}</p>
+        <p>Grand total: ${{ (cartService.subtotal() | moneyTotal : 0.08).grandTotal.toFixed(2) }}</p>
+      </div>
+
+      <button type="button" (click)="continueToStep(2)">Continue to delivery</button>
+    } @else {
+      <p>Your cart is empty.</p>
+      <a routerLink="/shop">Return to shop</a>
+    }
+  } @else if (step() === 2) {
+    <h2>Step 2 · Delivery details</h2>
+    <form [formGroup]="deliveryForm" (ngSubmit)="submitDelivery()">
+      <app-dynamic-form-renderer [config]="config()" [form]="deliveryForm" />
+      <button type="submit">Continue to payment</button>
+    </form>
+  } @else {
+    <h2>Step 3 · Payment</h2>
+    <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
+      <label>
+        <span>Card number</span>
+        <app-card-input formControlName="cardNumber" />
+      </label>
+
+      <label>
+        <span>CVV</span>
+        <input type="password" formControlName="cvv" />
+      </label>
+
+      <label class="inline">
+        <input type="checkbox" formControlName="sameAsDelivery" />
+        <span>Same as delivery</span>
+      </label>
+
+      <button type="submit" [disabled]="submissionState() === 'submitting'">Place order</button>
+    </form>
+  }
+</section>

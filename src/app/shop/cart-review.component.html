@@ -1,0 +1,33 @@
+@if (cartService.items().length; as hasItems) {
+  <section class="cart-page">
+    <h2>Cart review</h2>
+    <div class="cart-grid">
+      @for (item of cartService.items(); track item.productId) {
+        <article class="cart-item">
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p>${{ item.price }} each</p>
+          </div>
+
+          <div class="cart-controls">
+            <button type="button" (click)="decreaseQuantity(item.productId, item.quantity)">-</button>
+            <span>{{ item.quantity }}</span>
+            <button type="button" (click)="increaseQuantity(item.productId, item.quantity)">+</button>
+            <button type="button" class="remove-btn" (click)="removeItem(item.productId)">Delete</button>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="totals">
+      <p>Subtotal: ${{ cartService.subtotal() }}</p>
+      <p>Tax: ${{ (cartService.subtotal() | moneyTotal : 0.08).tax.toFixed(2) }}</p>
+      <p>Grand total: ${{ (cartService.subtotal() | moneyTotal : 0.08).grandTotal.toFixed(2) }}</p>
+    </div>
+  </section>
+} @else {
+  <section class="placeholder-page">
+    <h2>Your cart is empty</h2>
+    <a routerLink="/shop">Return to shop</a>
+  </section>
+}

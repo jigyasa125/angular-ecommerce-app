@@ -1,0 +1,12 @@
+[
+  {"key":"fullName","label":"Full name","type":"text","validators":["required"]},
+  {"key":"email","label":"Email","type":"email","validators":["required","email"]},
+  {"key":"phone","label":"Phone","type":"tel","validators":["required"]},
+  {"key":"address1","label":"Address line 1","type":"text","validators":["required"]},
+  {"key":"address2","label":"Address line 2","type":"text"},
+  {"key":"city","label":"City","type":"text","validators":["required"]},
+  {"key":"country","label":"Country","type":"select","validators":["required"],"options":[{"label":"India","value":"India"},{"label":"USA","value":"USA"},{"label":"UK","value":"UK"}]},
+  {"key":"sameAsDelivery","label":"Billing same as delivery","type":"checkbox"},
+  {"key":"billingAddress1","label":"Billing address line 1","type":"text","visibleWhen":"!form.get(\"sameAsDelivery\")?.value"},
+  {"key":"billingCity","label":"Billing city","type":"text","visibleWhen":"!form.get(\"sameAsDelivery\")?.value"}
+]

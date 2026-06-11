@@ -1,0 +1,21 @@
+<section class="domain-shell">
+  <header class="domain-shell__header">
+    <div>
+      <p class="domain-label">Admin</p>
+      <h1>Management console</h1>
+      <p class="domain-summary">
+        {{ productService.products().length }} products and {{ orderService.orders().length }} shared orders loaded from the in-memory stores.
+      </p>
+    </div>
+
+    <nav class="domain-nav">
+      <a routerLink="products" routerLinkActive="active">Products</a>
+      <a routerLink="orders" routerLinkActive="active">Orders</a>
+      <a routerLink="analytics" routerLinkActive="active">Analytics</a>
+    </nav>
+  </header>
+
+  <div class="domain-shell__content">
+    <router-outlet />
+  </div>
+</section>

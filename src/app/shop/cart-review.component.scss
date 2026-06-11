@@ -1,0 +1,43 @@
+.cart-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-grid,
+.totals {
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-item,
+.totals {
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.08);
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cart-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cart-controls button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  background: #0f172a;
+  color: white;
+}
+
+.remove-btn {
+  background: #b91c1c;
+}

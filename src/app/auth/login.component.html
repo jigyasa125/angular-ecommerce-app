@@ -1,0 +1,64 @@
+<section class="login-page">
+    <div class="hero-panel">
+        <p class="eyebrow">Task 1</p>
+        <h1>Role-aware access from the first screen.</h1>
+        <p class="lede">
+            Sign in with one of the seeded admin or user accounts. The session is restored from sessionStorage on
+            refresh and
+            the next route is chosen from the user role.
+        </p>
+        <div class="demo-credentials">
+            <strong>Seeded accounts</strong>
+            <div>ava.admin&#64;example.com / Admin&#64;123</div>
+            <div>mia.user&#64;example.com / User&#64;123</div>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        @if (loading()) {
+        <div class="skeleton-card" aria-busy="true" aria-live="polite">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line skeleton-button"></div>
+        </div>
+        } @else {
+        <form class="login-form" [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+            <header>
+                <h2>Welcome back</h2>
+                <p>Use a mock credential to unlock the protected routes.</p>
+            </header>
+
+            @if (errorMessage()) {
+            <div class="error-banner" role="alert">
+                {{ errorMessage() }}
+            </div>
+            }
+
+            <label>
+                <span>Email</span>
+                <input type="email" formControlName="email" autocomplete="email" />
+            </label>
+
+            @for (message of getEmailErrors(); track message) {
+            <p class="field-error">{{ message }}</p>
+            }
+
+            <label>
+                <span>Password</span>
+                <input type="password" formControlName="password" autocomplete="current-password" />
+            </label>
+
+            @for (message of getPasswordErrors(); track message) {
+            <p class="field-error">{{ message }}</p>
+            }
+
+            <button type="submit" [disabled]="loading()">Sign in</button>
+
+            <p class="helper-link">
+                Protected routes redirect to <a routerLink="/login">/login</a> with a return URL when access is denied.
+            </p>
+        </form>
+        }
+    </div>
+</section>

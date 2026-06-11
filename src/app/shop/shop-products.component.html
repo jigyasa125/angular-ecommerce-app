@@ -1,0 +1,51 @@
+<section class="catalogue-page placeholder-page">
+  <header class="catalogue-header">
+    <div>
+      <p class="eyebrow">Catalogue</p>
+      <h2>Product discovery</h2>
+      <p class="subcopy">Category chips, price range, in-stock toggle, and live stock badges from the shared store.</p>
+    </div>
+
+    <button type="button" class="retry" (click)="reload()">Retry</button>
+  </header>
+
+  <div class="catalogue-controls">
+    <label>
+      <span>Categories</span>
+      <div class="chips">
+        @for (category of categories(); track category) {
+          <button type="button" class="chip" [class.active]="selectedCategories().includes(category)" (click)="toggleCategory(category)">{{ category }}</button>
+        }
+      </div>
+    </label>
+
+    <label>
+      <span>Price range</span>
+      <input type="range" min="0" max="250" [value]="maxPrice()" (input)="maxPrice.set($any($event.target).valueAsNumber)" />
+    </label>
+
+    <label class="inline">
+      <input type="checkbox" [checked]="inStockOnly()" (change)="inStockOnly.set($any($event.target).checked)" />
+      <span>In stock only</span>
+    </label>
+  </div>
+
+  @if (loading()) {
+    <div class="skeleton-grid">
+      @for (_ of [1,2,3,4,5,6]; track $index) {
+        <div class="skeleton-card"></div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="empty-state">
+      <p>{{ error() }}</p>
+      <button type="button" (click)="reload()">Retry</button>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (product of result().items; track product.id) {
+        <app-product-card [product]="product" (addToCart)="addToCart($event)" />
+      }
+    </div>
+  }
+</section>

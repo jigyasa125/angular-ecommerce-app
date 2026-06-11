@@ -1,0 +1,72 @@
+<section class="orders-page">
+  <header class="toolbar">
+    <div>
+      <p class="eyebrow">Order visibility</p>
+      <h2>Shared orders</h2>
+      <p class="subcopy">Filters, inline status updates, and a detail panel backed by the shared order store.</p>
+    </div>
+
+    <div class="filters">
+      <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+        <option value="All">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <input type="date" [ngModel]="fromDate()" (ngModelChange)="fromDate.set($event)" />
+      <input type="date" [ngModel]="toDate()" (ngModelChange)="toDate.set($event)" />
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Products</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of filteredOrders(); track order.id) {
+            <tr (click)="selectOrder(order)" [class.active]="selectedOrderId() === order.id">
+              <td>{{ order.id }}</td>
+              <td>{{ order.customerName }}</td>
+              <td>{{ order.items.length }}</td>
+              <td>${{ order.total }}</td>
+              <td><span class="status" [class.pending]="order.status === 'Pending'" [class.confirmed]="order.status === 'Confirmed'" [class.cancelled]="order.status === 'Cancelled'">{{ order.status }}</span></td>
+              <td>{{ order.date }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="detail-panel">
+      @if (selectedOrder(); as order) {
+        <h3>{{ order.id }}</h3>
+        <p>{{ order.customerName }}</p>
+        <ul>
+          @for (item of order.items; track item.productId) {
+            <li>{{ item.title }} × {{ item.quantity }} &#64; ${{ item.unitPrice }}</li>
+          }
+        </ul>
+
+        <label>
+          Status
+          <select [ngModel]="order.status" (ngModelChange)="updateStatus(order, $event)">
+            <option value="Pending">Pending</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </label>
+      } @else {
+        <p>Select an order to inspect the full breakdown.</p>
+      }
+    </aside>
+  </div>
+</section>

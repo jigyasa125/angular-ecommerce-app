@@ -1,0 +1,23 @@
+<section class="orders-page placeholder-page">
+  <header class="orders-header">
+    <div>
+      <p class="eyebrow">Order history</p>
+      <h2>Your orders</h2>
+    </div>
+
+    <select [value]="statusFilter()" (change)="statusFilter.set($any($event.target).value)">
+      <option value="All">All</option>
+      <option value="Pending">Pending</option>
+      <option value="Confirmed">Confirmed</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+  </header>
+
+  @for (order of filteredOrders(); track order.id) {
+    <article class="order-card">
+      <h3>{{ order.id }}</h3>
+      <p>{{ order.customerName }} · {{ order.status }} · {{ order.date }}</p>
+      <p>Total: ${{ order.total }}</p>
+    </article>
+  }
+</section>

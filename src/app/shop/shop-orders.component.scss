@@ -1,0 +1,22 @@
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #16a34a;
+  font-size: 0.75rem;
+}
+
+.order-card {
+  padding: 1rem;
+  border-radius: 18px;
+  background: #f8fafc;
+  margin-bottom: 0.75rem;
+}

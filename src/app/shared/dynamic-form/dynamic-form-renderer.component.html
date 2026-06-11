@@ -1,0 +1,28 @@
+<div class="dynamic-form">
+  @for (field of config; track field.key) {
+    @if (isVisible(field)) {
+      <label class="field">
+        <span>{{ field.label }}</span>
+
+        @switch (field.type) {
+          @case ('textarea') {
+            <textarea [formControlName]="field.key" [placeholder]="field.placeholder"></textarea>
+          }
+          @case ('select') {
+            <select [formControlName]="field.key">
+              @for (option of field.options ?? []; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+              }
+            </select>
+          }
+          @case ('checkbox') {
+            <input type="checkbox" [formControlName]="field.key" />
+          }
+          @default {
+            <input [type]="field.type" [formControlName]="field.key" [placeholder]="field.placeholder" />
+          }
+        }
+      </label>
+    }
+  }
+</div>
